@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health Expectancy Tool</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background-color: #f0f8ff;
+    }
+    .container {
+      max-width: 500px;
+      margin: auto;
+      padding: 20px;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    label, input, select {
+      display: block;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+    button {
+      padding: 10px 20px;
+      background-color: #28a745;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Health Expectancy Estimator</h2>
+  <form id="healthForm">
+    <label>Age:</label>
+    <input type="number" id="age" required>
+
+    <label>Gender:</label>
+    <select id="gender" required>
+      <option value="male">Male</option>
+      <option value="female">Female</option>
+    </select>
+
+    <label>Do you smoke?</label>
+    <select id="smoke" required>
+      <option value="no">No</option>
+      <option value="yes">Yes</option>
+    </select>
+
+    <label>Do you exercise regularly?</label>
+    <select id="exercise" required>
+      <option value="yes">Yes</option>
+      <option value="no">No</option>
+    </select>
+
+    <button type="submit">Calculate Expectancy</button>
+  </form>
+
+  <div id="result"></div>
+
+  <!-- 🔥 Adsterra Ad Code (Below Result) -->
+  <div style="margin-top: 30px;">
+    <script type='text/javascript' src='https://www.profitabledisplaynetwork.com/20226abfe68a6c79885f5a5c52a7ba0b/invoke.js'></script>
+  </div>
+</div>
+
+<script>
+  document.getElementById('healthForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const age = parseInt(document.getElementById('age').value);
+    const gender = document.getElementById('gender').value;
+    const smoke = document.getElementById('smoke').value;
+    const exercise = document.getElementById('exercise').value;
+
+    let expectancy = (gender === 'female') ? 85 : 80;
+
+    if (smoke === 'yes') expectancy -= 10;
+    if (exercise === 'no') expectancy -= 5;
+
+    const remainingYears = expectancy - age;
+
+    const resultText = (remainingYears > 0)
+      ? `Your estimated remaining life expectancy is about ${remainingYears} years.`
+      : `You have surpassed the average life expectancy. Keep going strong! 💪`;
+
+    document.getElementById('result').textContent = resultText;
+  });
+</script>
+
+</body>
+</html>
